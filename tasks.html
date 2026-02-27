@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Matrix | Srimaja Nexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rog-theme app-layout">
+    
+    <div class="gaming-background"></div>
+
+    <aside class="rog-sidebar rgb-border-right">
+        <div class="logo-small">S<span class="rgb-text-sharp">N</span></div>
+        <nav class="side-nav">
+            <a href="tasks.html" class="rog-nav-item active"><i class="fas fa-tasks"></i> Matrix</a>
+            <a href="timer.html" class="rog-nav-item"><i class="fas fa-stopwatch"></i> Focus</a>
+        </nav>
+        <div class="bottom-nav">
+            <a href="index.html" class="rog-nav-item"><i class="fas fa-power-off"></i> Exit</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="rog-header">
+            <h2>TASK <span class="rgb-text-sharp">MATRIX</span></h2>
+            <button id="theme-toggle-app" class="rog-icon-btn"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <section class="app-container">
+            <div class="rog-card rgb-animated-box">
+                <div class="card-inner">
+                    <h3 class="card-title">NEW OBJECTIVE</h3>
+                    <form id="task-form" class="rog-input-group">
+                        <input type="text" id="task-input" placeholder="Type mission parameter..." required class="rog-input">
+                        <button type="submit" class="rog-btn-square"><i class="fas fa-plus"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="rog-card rgb-animated-box" style="margin-top: 30px;">
+                <div class="card-inner">
+                    <h3 class="card-title">ACTIVE MISSIONS</h3>
+                    <ul id="task-list" class="rog-list">
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

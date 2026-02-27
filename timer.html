@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Engine | Srimaja Nexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rog-theme app-layout">
+    
+    <div class="gaming-background"></div>
+
+    <aside class="rog-sidebar rgb-border-right">
+        <div class="logo-small">S<span class="rgb-text-sharp">N</span></div>
+        <nav class="side-nav">
+            <a href="tasks.html" class="rog-nav-item"><i class="fas fa-tasks"></i> Matrix</a>
+            <a href="timer.html" class="rog-nav-item active"><i class="fas fa-stopwatch"></i> Focus</a>
+        </nav>
+        <div class="bottom-nav">
+            <a href="index.html" class="rog-nav-item"><i class="fas fa-power-off"></i> Exit</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="rog-header">
+            <h2>FOCUS <span class="rgb-text-sharp">ENGINE</span></h2>
+            <button id="theme-toggle-app" class="rog-icon-btn"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <section class="app-container flex-center">
+            <div class="rog-card rgb-animated-box timer-box">
+                <div class="card-inner text-center">
+                    <div class="timer-display">
+                        <span id="minutes">25</span><span class="blink">:</span><span id="seconds">00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-btn" class="rog-btn"><i class="fas fa-play"></i> START</button>
+                        <button id="pause-btn" class="rog-btn"><i class="fas fa-pause"></i> PAUSE</button>
+                        <button id="reset-btn" class="rog-btn"><i class="fas fa-redo"></i> RESET</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+    /* GRADASI GOOGLE RGB YANG MENGALIR */
+    --google-rgb: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853, #4285F4);
+    
+    /* TEMA GELAP (ROG STYLE) */
+    --bg-base: #050505;
+    --bg-surface: #0a0a0c;
+    --text-main: #ffffff;
+    --text-muted: #8b92a5;
+    --border-dim: #1a1a1f;
+}
+
+body.light-mode {
+    --bg-base: #f0f2f5;
+    --bg-surface: #ffffff;
+    --text-main: #111111;
+    --text-muted: #666666;
+    --border-dim: #cccccc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif; /* Font berkesan Tech/Gaming */
+    min-height: 100vh;
+    transition: background-color 0.3s;
+    overflow-x: hidden;
+}
+
+/* --- GAMING BACKGROUND (Hexagon Grid Halus) --- */
+.gaming-background {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    background-image: 
+        linear-gradient(var(--border-dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+}
+
+/* --- TEKS RGB TAJAM --- */
+.rgb-text-sharp {
+    background: var(--google-rgb);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rgb-flow 3s linear infinite;
+    font-weight: 900;
+}
+
+@keyframes rgb-flow {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+/* --- NAVIGASI --- */
+.rog-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem; background: var(--bg-surface);
+    border-bottom: 2px solid var(--border-dim);
+}
+.logo { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; letter-spacing: 2px; }
+.nav-controls { display: flex; gap: 20px; align-items: center; }
+
+/* --- TOMBOL ROG (Sudut Terpotong) --- */
+.rog-btn {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 2px solid var(--border-dim);
+    padding: 10px 25px;
+    font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.9rem;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    transition: 0.3s; position: relative;
+}
+.rog-btn:hover {
+    background: var(--text-main); color: var(--bg-base);
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+.rog-icon-btn {
+    background: transparent; color: var(--text-main); border: 2px solid var(--border-dim);
+    width: 45px; height: 45px; cursor: pointer; transition: 0.3s;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.rog-icon-btn:hover { background: var(--text-main); color: var(--bg-base); }
+
+/* Tombol Besar di Hero dengan Border RGB Mengalir */
+.rog-btn-large {
+    position: relative; display: inline-block; padding: 2px;
+    background: var(--google-rgb); background-size: 300% auto; animation: rgb-flow 3s linear infinite;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    text-decoration: none;
+}
+.rog-btn-large .btn-content {
+    display: block; background: var(--bg-base); color: var(--text-main);
+    padding: 15px 40px; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.2rem;
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    transition: 0.3s;
+}
+.rog-btn-large:hover .btn-content { background: transparent; color: #fff; text-shadow: 0 0 10px #000; }
+
+/* --- HERO SECTION --- */
+.hero-section { display: flex; justify-content: center; align-items: center; height: calc(100vh - 90px); text-align: center; }
+.system-status { font-size: 1.2rem; font-weight: 700; color: #34A853; margin-bottom: 20px; letter-spacing: 2px; }
+.dot-pulse { display: inline-block; width: 10px; height: 10px; background: #34A853; border-radius: 50%; box-shadow: 0 0 10px #34A853; animation: blink 1s infinite; }
+.hero-title { font-family: 'Orbitron', sans-serif; font-size: 5rem; line-height: 1.1; margin-bottom: 20px; }
+.hero-desc { font-size: 1.5rem; color: var(--text-muted); margin-bottom: 40px; }
+.hero-buttons { display: flex; gap: 30px; justify-content: center; }
+
+/* --- APP LAYOUT (Tasks & Timer) --- */
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
+
+.rog-sidebar { width: 280px; background: var(--bg-surface); padding: 30px 0; display: flex; flex-direction: column; }
+.rgb-border-right { border-right: 2px solid; border-image: var(--google-rgb) 1; }
+
+.logo-small { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 40px; font-weight: 900; }
+.side-nav { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.rog-nav-item { padding: 15px 30px; color: var(--text-muted); text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1rem; transition: 0.3s; display: flex; align-items: center; gap: 15px; text-transform: uppercase; }
+.rog-nav-item:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+.rog-nav-item.active { color: #fff; background: var(--google-rgb); background-size: 300% auto; animation: rgb-flow 3s linear infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; border-left: 4px solid #4285F4; }
+.bottom-nav { margin-top: auto; border-top: 1px solid var(--border-dim); padding-top: 20px; }
+
+.main-content { flex: 1; padding: 40px; overflow-y: auto; }
+.rog-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-dim); padding-bottom: 20px; margin-bottom: 30px; }
+.rog-header h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; letter-spacing: 2px; }
+
+/* --- KOTAK RGB ANIMASI (Bukan Balok Blur!) --- */
+.rgb-animated-box {
+    position: relative;
+    padding: 3px; /* Ketebalan garis RGB */
+    background: var(--google-rgb);
+    background-size: 300% auto;
+    animation: rgb-flow 4s linear infinite;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+/* Efek Pendaran di Luar Garis (Bikin RGB Makin Tajam) */
+.rgb-animated-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--google-rgb); background-size: 300% auto; animation: rgb-flow 4s linear infinite;
+    filter: blur(10px); z-index: -1; opacity: 0.7;
+}
+
+.card-inner {
+    background: var(--bg-surface);
+    padding: 30px;
+    min-height: 100%;
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.card-title { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; font-size: 1.2rem; color: var(--text-muted); }
+
+/* --- TASK MATRIX --- */
+.rog-input-group { display: flex; gap: 15px; }
+.rog-input { flex: 1; background: var(--bg-base); border: 2px solid var(--border-dim); color: var(--text-main); padding: 15px 20px; font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 600; outline: none; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: 0.3s; }
+.rog-input:focus { border-color: #4285F4; box-shadow: 0 0 15px rgba(66, 133, 244, 0.3); }
+.rog-btn-square { background: var(--text-main); color: var(--bg-base); border: none; width: 55px; font-size: 1.5rem; cursor: pointer; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); transition: 0.3s; }
+.rog-btn-square:hover { background: #34A853; }
+
+.rog-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.rog-list li { display: flex; justify-content: space-between; align-items: center; background: var(--bg-base); border: 1px solid var(--border-dim); padding: 15px 20px; font-size: 1.2rem; font-weight: 600; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.task-text.completed { text-decoration: line-through; color: var(--text-muted); opacity: 0.5; }
+.task-actions { display: flex; gap: 15px; }
+.action-btn { background: transparent; border: none; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+.check-btn { color: #34A853; } .check-btn:hover { text-shadow: 0 0 15px #34A853; }
+.del-btn { color: #EA4335; } .del-btn:hover { text-shadow: 0 0 15px #EA4335; }
+
+/* --- TIMER (MEMPERBAIKI BENCANA SEBELUMNYA) --- */
+.flex-center { display: flex; justify-content: center; align-items: center; height: 80%; }
+.timer-box { width: 100%; max-width: 600px; }
+.text-center { text-align: center; }
+
+/* TEKS HARUS PUTIH, YANG NYALA KOTAK LUARNYA AJA */
+.timer-display { 
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 8rem; 
+    font-weight: 900; 
+    margin: 40px 0; 
+    color: var(--text-main); /* PUTIH BERSIH */
+    text-shadow: 0 0 20px rgba(255,255,255,0.3); /* Glow netral */
+}
+.blink { animation: blinking 1s infinite; }
+@keyframes blinking { 50% { opacity: 0; } }
+
+.timer-controls { display: flex; justify-content: center; gap: 20px; }
+
+@media (max-width: 768px) {
+    .app-layout { flex-direction: column; }
+    .rog-sidebar { width: 100%; height: auto; padding: 10px; border-right: none; border-bottom: 2px solid var(--border-dim); flex-direction: row; align-items: center; justify-content: space-between; }
+    .side-nav { flex-direction: row; }
+    .logo-small { margin-bottom: 0; font-size: 1.5rem; }
+    .timer-display { font-size: 5rem; }
+}
